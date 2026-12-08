@@ -5,7 +5,7 @@ services:
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /ready
-    autoDeploy: false   # deploys are triggered by CI (deploy hook) after tests pass
+    autoDeploy: true
     envVars:
       - key: DATABASE_URL
         fromDatabase:
