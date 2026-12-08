@@ -12,8 +12,10 @@ COPY alembic.ini /app/alembic.ini
 COPY alembic /app/alembic
 COPY backend /app/backend
 COPY frontend /app/frontend
+COPY scripts /app/scripts
 
 RUN useradd --create-home --shell /usr/sbin/nologin appuser \
+    && chmod +x /app/scripts/start.sh \
     && chown -R appuser:appuser /app
 
 USER appuser
@@ -21,4 +23,4 @@ WORKDIR /app/backend
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "alembic -c /app/alembic.ini upgrade head && exec uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["/app/scripts/start.sh"]
